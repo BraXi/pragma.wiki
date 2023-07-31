@@ -1,3 +1,4 @@
+# Level
 `void main()` 
 
 Called during server initialization, after map has been loaded and entities in a map were spawned.
@@ -18,6 +19,7 @@ Called t the end of each server frame after all logic has been run.
 This will be called once for each server frame for each client, before running any other entities in the world. `self` is the player entity.
 ***
 
+# Client
 `void ClientEndServerFrame() ` 
 
 This will be called once for each server frame for each client, at the end of frame. `self` is the player entity.
