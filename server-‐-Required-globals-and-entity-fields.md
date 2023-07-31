@@ -1,4 +1,4 @@
-## Required globals and entity fields
+Globals and entity fields
 Server programs must begin with inclusion of `../inc/pragma_structs_server.qc` in `progs_src/server/progs.src` which defines all the necessary **global** variables and **entity** fields required by engine code. Everything else must be defined after it.
 
 These are refeered as either `sv_globalbvars_t` or `sv_entvars_t` and are defined in pragma's C code `src/script/progdefs_server.h`. Their definition and order can only be changed in custom compilations of engine.
