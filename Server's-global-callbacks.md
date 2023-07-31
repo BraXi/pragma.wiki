@@ -53,4 +53,4 @@ Will not be called between levels. `self` is the player entity.
 This is called when client sends command to server.
 The progs can issue `argc()` and `argv()` commands to get the rest of the parameters.
 Note that commands in engine like `say` or `say_team` have priority over this.. the `ClientCommand` is called if command doesn't exist in engine's C code.
-Return `true` if progs handle given command, `false` usually means we should print to chat. `self` is the player entity.
+Return `true` if progs handle given command thus the engine will do nothing else with it, `false` usually means we should print to chat. `self` is the player entity.
