@@ -1,4 +1,4 @@
-# Globals and entity fields
+# Explaination
 
 Server programs must begin with inclusion of `../inc/pragma_structs_server.qc` in `progs_src/server/progs.src` which defines all the necessary **global** variables and **entity** fields required by engine code. Everything else must be defined after it.
 
