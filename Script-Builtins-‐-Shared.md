@@ -72,20 +72,70 @@ Sets value of a local cvar, this will not change cvars flagged as `CVAR_ROM`.
 
 ``void cvarforceset(string str, string val)``
 
-Sets value of a local cvar, this will change even cvars marked as `CVAR_ROM`, be very careful
-***.
+Sets value of a local cvar, this will change even cvars marked as `CVAR_ROM`, be very careful with this.
+***
 
-string ftos(float f) = #15; // both
-string vtos(vector v1) = #16; // both
-float rint(float val) = #17; // both
-float(float val) floor(float val) = #18; // both
-float(float val) ceil(float val) = #19; // both
-float(float val) sin(float val) = #20; // both
-float(float val) cos(float val) = #21; // both
-float(float val) sqrt(float val) = #22; // both
-vector(vector in) normalize(vector in) = #23; // both
-float(vector in) vlen(vector in) = #24; // both
-float(vector in) vectoyaw(vector in) = #25; // both
-float(vector in) vectoangles(vector in) = #26; // both
-float random() = #27; // both
+``string ftos(float f)``
+
+returns float as string
+***
+
+``string vtos(vector v1)``
+
+returns vector as string
+***
+
+``float rint(float val)``
+
+Rounds `val` to an integral value
+***
+
+``float floor(float val)``
+
+Rounds `val` downward, returning the largest integral value that is not greater than `val`
+***
+
+``float ceil(float val)``
+
+Rounds `val` upward, returning the smallest integral value that is not less than `val`.
+***
+
+``float sin(float val)``
+
+Returns the sine of an angle of `val` radians.
+***
+
+``float cos(float val)``
+
+Returns the cosine of an angle of `val` radians.
+***
+
+``float sqrt(float val)``
+
+Returns the square root of `val`.
+***
+
+``vector normalize(vector in)``
+
+Returns the normalized `in` vector.
+***
+
+``float vlen(vector in)``
+
+Return the length of `in` vector.
+***
+
+``float vectoyaw(vector in)``
+
+Returns the `YAW`angle of `in` vector.
+***
+
+``float vectoangles(vector in)``
+
+vectoangles
+***
+
+``float random()``
+
+Returns random number in range [-1.0 - 1.0]
 
