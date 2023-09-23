@@ -226,6 +226,7 @@ returns gentity by its index, if gentity is not in use returns `world` entity
 example:
 
 ```
+// if singleplayer, find the local player entity
 if( cvar("sv_maxclients") == 1 )
     local_player = getent(1);
 ```
