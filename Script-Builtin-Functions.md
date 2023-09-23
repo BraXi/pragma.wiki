@@ -240,7 +240,7 @@ example:
 ```// loop thru all entities and print their classnames
 entity e = world;
 while( (e = nextent(e)) != world )
-print2( e.classname, "\n");
+    print2( e.classname, "\n");
 ```
 
 ***
