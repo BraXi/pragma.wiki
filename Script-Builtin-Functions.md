@@ -11,14 +11,14 @@ They are grouped into three categories:
 
 ``void print(string s)``
 
-Prints text to console
+Prints text to server's console
 
 example: ``print("hello world!\n");``
 ***
 
 ``void dprint(string s)``
 
-Prints text to console when developer mode is enabled (cvar ``developer 1`` must be set)
+Prints text to server's console when developer mode is enabled (cvar ``developer 1`` must be set)
 
 example: ``dprint("this message shows when developer is set to 1\n");``
 ***
