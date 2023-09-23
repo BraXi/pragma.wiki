@@ -12,12 +12,15 @@ They are grouped into three categories:
 ``void print(string s)``
 
 Prints text to console
+
+example: ``print("hello world!\n");``
 ***
 
 ``void dprint(string s)``
 
 Prints text to console when developer mode is enabled (cvar ``developer 1`` must be set)
 
+example: ``dprint("this message shows when developer is set to 1\n");``
 ***
 ``void resetrunaway()``
 
@@ -48,47 +51,65 @@ Prints script stack execution to console. ``developer 1`` must be set to use thi
 
 ``void localcmd(string str)``
 
-Executes string in local command buffer, an example could be ``localcmd("name player; reconnect\n");``
+Executes string in local command buffer
+
+example: ``localcmd("name player; reconnect\n");``
 ***
 
 ``float argc()``
 
 Returns arguments count of a command, this is used in `ClientCommand` and `ServerCommand` functions.
+
+example: ``float num_args = argc();``
 ***
 
 ``string argv(float idx)``
 
 Returns argument number `idx` as a string, this is used in ``ClientCommand`` and ``ServerCommand`` functions.
+
+example: ``string command = argv(0);``
 ***
 
 ``float cvar(string str)``
 
-Returns cva value as float
+Returns cvar value as float
+
+example: ``if( cvar("sv_cheats") > 0 )``
 ***
 
 ``string cvarstring(string str)``
 
 Returns cvar value as string
+
+example: ``cprint( self, cvarstring("welcome_message") );``
 ***
 
 ``void cvarset(string str, string val)``
 
 Sets value of a local cvar, this will not change cvars flagged as `CVAR_ROM`.
+
+example: ``cvarset("sv_hostname", "pragma test server");``
 ***
 
 ``void cvarforceset(string str, string val)``
 
 Sets value of a local cvar, this will change even cvars marked as `CVAR_ROM`, be very careful with this.
+
+example: ``cvarforceset("sv_gravity", ftos(self.gravity));``
 ***
 
 ``string ftos(float f)``
 
 returns float as string
+
+example: ``cprint3(self, "your health is ", ftos(self.health), "\n");
 ***
 
 ``string vtos(vector v1)``
 
 returns vector as string
+
+example: ``cprint3(self, "current origin: ", vtos(self.origin), "\n");``
 ***
 
 ``float rint(float val)``
@@ -126,14 +147,18 @@ Returns the square root of `val`.
 Returns the normalized `in` vector.
 ***
 
-``float vlen(vector in)``
+``float vectorlength(vector in)``
 
-Return the length of `in` vector.
+Return the length of `in` vector, in other words, cab ne used to calculate distance between two vectors.
+
+example: ``float distance = vectorlength(self.origin - other.origin);``
 ***
 
 ``float vectoyaw(vector in)``
 
 Returns the `YAW`angle of `in` vector.
+
+example: ``self.angles_y = vectoyaw(self.origin - other.origin);``
 ***
 
 ``float vectoangles(vector in)``
@@ -145,13 +170,75 @@ vectoangles
 
 Returns random number in range [-1.0 - 1.0]
 
+example: ``if( random() > 0.5 )``
+***
 
+``float randomint(float num)``
+
+Returns random number in range [0,num]
+
+example: ``sound = self.pain_sounds[ randomint(3) ];``
+***
 
 # Server
-builtins listed below can be executed by server programs
-`TODO fixme`
 
 
+
+``float precache_model(string name)``
+
+loads model or sprite and returns a modelindex to it
+
+example: ``self.modelindex = precache_model("models/test.md2");``
+***
+
+``float precache_sound(string name)``
+
+loads sound relative to 'sound/' directory and returns a soundindex to it
+
+example: ``self.loopsound = precache_sound("elevator/moveup.md2");``
+***
+
+``float precache_image(string name)``
+
+loads image relative to 'pics/' directory and returns a imageindex to it
+
+example: ``self.pic_health = precache_image("hud_health_icon");``
+***
+
+``entity spawn()``
+
+Creates new gentity object
+
+example: ``entity rocket = spawn();``
+***
+
+``remove(entity ent)``
+
+Delete gentity object from game
+
+example: ``remove(rocket);``
+***
+
+``entity getent(float num)``
+
+returns gentity by its index, if gentity is not in use returns `world` entity
+
+example ``local_player = getent(1);``
+***
+
+``entity nextent(entity previousEnt)``
+
+Grabs next active gentity after ``previousentity``
+
+example:
+
+```// loop thru all entities and print their classnames
+entity e = world;
+while( (e = nextent(e)) != world )
+print2( e.classname, "\n");
+```
+
+***
 # Client
 builtins listed below can be executed by client programs
 `TODO fixme`
