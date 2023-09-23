@@ -168,7 +168,7 @@ vectoangles
 
 ``float random()``
 
-Returns random number in range [-1.0 - 1.0]
+Returns random number in range [0.0 - 1.0]
 
 example: ``if( random() > 0.5 )``
 ***
