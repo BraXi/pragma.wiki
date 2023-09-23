@@ -223,7 +223,12 @@ example: ``remove(rocket);``
 
 returns gentity by its index, if gentity is not in use returns `world` entity
 
-example ``local_player = getent(1);``
+example:
+
+```
+if( cvar("sv_maxclients") == 1 )
+    local_player = getent(1);
+```
 ***
 
 ``entity nextent(entity previousEnt)``
